@@ -296,6 +296,27 @@ footer a:hover{text-decoration:underline}
   .cena-card{padding:28px 24px}
   .manifesto{padding:80px 0}
 }
+
+/* modal de captura de leads (Google Sheets + WhatsApp) */
+.modal-bg{position:fixed;inset:0;z-index:100;background:rgba(18,44,56,.68);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal-bg.aberto{display:flex}
+.modal-card{background:#fff;border-radius:26px;width:100%;max-width:480px;padding:34px 32px;position:relative;box-shadow:0 30px 70px rgba(18,44,56,.34);animation:modalIn .22s ease-out}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.modal-fechar{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--linha);background:#fff;color:var(--suave);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.modal-fechar:hover{background:var(--creme);color:var(--noite)}
+.modal-card h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:28px;color:var(--noite);margin-top:10px}
+.modal-card .modal-sub{color:var(--suave);font-size:14.5px;margin-top:6px}
+.modal-form{display:flex;flex-direction:column;gap:13px;margin-top:22px}
+.modal-form label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:var(--noite)}
+.modal-form input,.modal-form select{width:100%;height:46px;padding:0 14px;border-radius:12px;border:1.5px solid #D7E0E4;font-family:inherit;font-size:15px;color:var(--texto);background:#fff;outline:none;transition:border-color .15s}
+.modal-form input:focus,.modal-form select:focus{border-color:var(--pet)}
+.modal-form .btn{width:100%;margin-top:6px}
+.modal-nota{font-size:12px;color:var(--suave);text-align:center;margin-top:4px}
+.modal-ok{display:none;text-align:center;padding:12px 0}
+.modal-ok.ativo{display:block}
+.modal-ok .check{width:56px;height:56px;border-radius:50%;background:#E5F3EC;color:var(--verde);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.modal-ok p{color:var(--suave);font-size:15px;margin-top:8px}
+.modal-ok .btn{width:100%;margin-top:20px}
 </style>
 </head>
 <body>
@@ -350,7 +371,7 @@ footer a:hover{text-decoration:underline}
       <h1>Menos tempo com papéis. Mais tempo <span>com as pessoas.</span></h1>
       <p class="sub">O NetUzi reúne secretaria, livros sacramentais, dízimo, financeiro, aplicativo dos fiéis e integração com a Cúria em uma única plataforma. Sua paróquia organizada, transparente e livre para viver o que realmente importa: a missão.</p>
       <div class="acoes">
-        <a class="btn btn-p" id="btnDemoHero" href="https://wa.me/5537988577839?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20gratuita%20do%20NetUzi." target="_blank" rel="noopener">
+        <a class="btn btn-p" id="btnDemoHero" data-lead="Demonstração gratuita" href="https://wa.me/5537988577839?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20gratuita%20do%20NetUzi." target="_blank" rel="noopener">
           Agendar demonstração gratuita
         </a>
         <a class="btn btn-s" href="#planos">Conhecer os planos</a>
@@ -526,7 +547,7 @@ footer a:hover{text-decoration:underline}
         </div>
       </div>
       <div class="diocese-cta">
-        <a class="btn btn-o" href="https://wa.me/5537988577839?text=Ol%C3%A1!%20Gostaria%20de%20conhecer%20o%20M%C3%B3dulo%20Diocese%20e%20Chancelaria%20do%20NetUzi." target="_blank" rel="noopener">Quero apresentar à minha Diocese</a>
+        <a class="btn btn-o" data-lead="Módulo Diocese e Chancelaria" href="https://wa.me/5537988577839?text=Ol%C3%A1!%20Gostaria%20de%20conhecer%20o%20M%C3%B3dulo%20Diocese%20e%20Chancelaria%20do%20NetUzi." target="_blank" rel="noopener">Quero apresentar à minha Diocese</a>
       </div>
     </div>
   </div>
@@ -671,7 +692,7 @@ footer a:hover{text-decoration:underline}
             <li>Espaço no app para até 3 banners de patrocínio local</li>
           </ul>
         </div>
-        <a class="btn btn-s" href="https://wa.me/5537988577839?text=Ol%C3%A1!%20Gostaria%20de%20receber%20uma%20proposta%20do%20NetUzi%20para%20o%20Plano%20Capela." target="_blank" rel="noopener">Quero o Plano Capela</a>
+        <a class="btn btn-s" data-lead="Plano Capela" href="https://wa.me/5537988577839?text=Ol%C3%A1!%20Gostaria%20de%20receber%20uma%20proposta%20do%20NetUzi%20para%20o%20Plano%20Capela." target="_blank" rel="noopener">Quero o Plano Capela</a>
       </div>
 
       <div class="plano destaque">
@@ -688,7 +709,7 @@ footer a:hover{text-decoration:underline}
             <li>Intenções de Missa Web e App integradas em tempo real</li>
           </ul>
         </div>
-        <a class="btn btn-w" href="https://wa.me/5537988577839?text=Ol%C3%A1!%20Gostaria%20de%20receber%20uma%20proposta%20do%20NetUzi%20para%20o%20Plano%20Matriz." target="_blank" rel="noopener">Quero o Plano Matriz</a>
+        <a class="btn btn-w" data-lead="Plano Matriz" href="https://wa.me/5537988577839?text=Ol%C3%A1!%20Gostaria%20de%20receber%20uma%20proposta%20do%20NetUzi%20para%20o%20Plano%20Matriz." target="_blank" rel="noopener">Quero o Plano Matriz</a>
       </div>
 
       <div class="plano">
@@ -705,7 +726,7 @@ footer a:hover{text-decoration:underline}
             <li>Usuários administrativos ilimitados</li>
           </ul>
         </div>
-        <a class="btn btn-s" href="https://wa.me/5537988577839?text=Ol%C3%A1!%20Gostaria%20de%20receber%20uma%20proposta%20do%20NetUzi%20para%20o%20Plano%20Catedral." target="_blank" rel="noopener">Quero o Plano Catedral</a>
+        <a class="btn btn-s" data-lead="Plano Catedral" href="https://wa.me/5537988577839?text=Ol%C3%A1!%20Gostaria%20de%20receber%20uma%20proposta%20do%20NetUzi%20para%20o%20Plano%20Catedral." target="_blank" rel="noopener">Quero o Plano Catedral</a>
       </div>
     </div>
 
@@ -714,7 +735,7 @@ footer a:hover{text-decoration:underline}
         <h3>Projeto Especial para Dioceses e Cúrias</h3>
         <p>Chancelaria, Clero, Provisões, Petições Digitais e Contabilidade Consolidada unindo todas as paróquias da sua Diocese em uma única plataforma.</p>
       </div>
-      <a class="btn btn-p" href="https://wa.me/5537988577839?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20sobre%20a%20implanta%C3%A7%C3%A3o%20do%20NetUzi%20para%20a%20nossa%20Diocese%20%2F%20C%C3%BAria." target="_blank" rel="noopener">Conversar sobre o projeto diocesano</a>
+      <a class="btn btn-p" data-lead="Projeto Diocese / Cúria" href="https://wa.me/5537988577839?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20sobre%20a%20implanta%C3%A7%C3%A3o%20do%20NetUzi%20para%20a%20nossa%20Diocese%20%2F%20C%C3%BAria." target="_blank" rel="noopener">Conversar sobre o projeto diocesano</a>
     </div>
   </div>
 </section>
@@ -818,7 +839,7 @@ footer a:hover{text-decoration:underline}
         <p>Agende uma demonstração gratuita e veja o NetUzi funcionando com a realidade da sua paróquia. Uma conversa leve, no seu tempo.</p>
       </div>
       <div class="bts">
-        <a class="btn btn-o" href="https://wa.me/5537988577839?text=Ol%C3%A1!%20Quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20gratuita%20do%20NetUzi." target="_blank" rel="noopener">Agendar pelo WhatsApp · (37) 98857-7839</a>
+        <a class="btn btn-o" data-lead="Agendamento de demonstração" href="https://wa.me/5537988577839?text=Ol%C3%A1!%20Quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20gratuita%20do%20NetUzi." target="_blank" rel="noopener">Agendar pelo WhatsApp · (37) 98857-7839</a>
         <a class="btn btn-s" href="mailto:personalize.sistemas@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20NetUzi">personalize.sistemas@gmail.com</a>
       </div>
     </div>
@@ -837,15 +858,171 @@ footer a:hover{text-decoration:underline}
   <span>WhatsApp</span>
 </a>
 
+<!-- MODAL DE CAPTURA DE LEADS (GOOGLE SHEETS + WHATSAPP) -->
+<div class="modal-bg" id="modalLead" role="dialog" aria-modal="true" aria-labelledby="modalLeadTitulo">
+  <div class="modal-card">
+    <button type="button" class="modal-fechar" id="modalFechar" aria-label="Fechar">&times;</button>
+
+    <div id="modalFormWrap">
+      <span class="tag"><i></i>Atendimento direto com o Renato</span>
+      <h3 id="modalLeadTitulo">Vamos conversar sobre a sua paróquia?</h3>
+      <p class="modal-sub">Preencha em 15 segundos para registrarmos seu contato e já abrir o WhatsApp com sua mensagem pronta.</p>
+
+      <form class="modal-form" id="formLead">
+        <label>
+          Seu nome
+          <input type="text" id="leadNome" name="nome" placeholder="Ex.: Pe. José ou Maria (Secretária)" required>
+        </label>
+        <label>
+          Paróquia ou Diocese
+          <input type="text" id="leadParoquia" name="paroquia" placeholder="Ex.: Paróquia São José" required>
+        </label>
+        <label>
+          Cidade / UF
+          <input type="text" id="leadCidade" name="cidade" placeholder="Ex.: Formiga / MG" required>
+        </label>
+        <label>
+          WhatsApp para retorno
+          <input type="tel" id="leadWhatsApp" name="whatsapp" placeholder="(37) 99999-9999" required>
+        </label>
+        <label>
+          Interesse principal
+          <select id="leadInteresse" name="interesse">
+            <option value="Demonstração gratuita">Demonstração gratuita</option>
+            <option value="Plano Capela">Plano Capela</option>
+            <option value="Plano Matriz">Plano Matriz</option>
+            <option value="Plano Catedral">Plano Catedral</option>
+            <option value="Módulo Diocese e Chancelaria">Módulo Diocese e Chancelaria</option>
+            <option value="Projeto Diocese / Cúria">Projeto Diocese / Cúria</option>
+            <option value="Agendamento de demonstração">Agendamento de demonstração</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-w" id="btnEnviarLead">Enviar e abrir WhatsApp</button>
+        <div class="modal-nota">Seus dados são usados apenas para este atendimento, conforme a LGPD.</div>
+      </form>
+    </div>
+
+    <div class="modal-ok" id="modalOk">
+      <div class="check">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+      </div>
+      <h3>Contato registrado!</h3>
+      <p>Abrimos o WhatsApp para continuarmos a conversa. Se não abriu automaticamente, clique no botão abaixo:</p>
+      <a href="#" class="btn btn-w" id="linkWppFallback" target="_blank" rel="noopener">Abrir WhatsApp agora</a>
+    </div>
+  </div>
+</div>
+
 <script>
-// Caso deseje ativar um link direto para a demonstração online (Render), basta preencher a URL abaixo:
+// 1) URL do Web App do Google Sheets (Apps Script) para salvar leads automaticamente (100% gratuito):
+const GOOGLE_SHEETS_WEBHOOK_URL = "";
+
+// 2) Caso deseje ativar um link direto para a demonstração online (Render), basta preencher a URL abaixo:
 const DEMO_URL = "";
 if (DEMO_URL) {
   const btnDemo = document.getElementById("btnDemoHero");
   if (btnDemo) {
+    btnDemo.removeAttribute("data-lead");
     btnDemo.href = DEMO_URL;
     btnDemo.textContent = "Testar demonstração online";
   }
+}
+
+// Modal de captura de leads (Google Sheets + WhatsApp)
+const modalLead = document.getElementById("modalLead");
+const modalFechar = document.getElementById("modalFechar");
+const modalFormWrap = document.getElementById("modalFormWrap");
+const modalOk = document.getElementById("modalOk");
+const formLead = document.getElementById("formLead");
+const leadNome = document.getElementById("leadNome");
+const leadParoquia = document.getElementById("leadParoquia");
+const leadCidade = document.getElementById("leadCidade");
+const leadWhatsApp = document.getElementById("leadWhatsApp");
+const leadInteresse = document.getElementById("leadInteresse");
+const btnEnviarLead = document.getElementById("btnEnviarLead");
+const linkWppFallback = document.getElementById("linkWppFallback");
+
+function abrirModalLead(interesse) {
+  if (!modalLead) return;
+  modalFormWrap.style.display = "block";
+  modalOk.classList.remove("ativo");
+  if (interesse && leadInteresse) {
+    const opt = Array.from(leadInteresse.options).find((o) => o.value === interesse);
+    if (opt) leadInteresse.value = interesse;
+  }
+  modalLead.classList.add("aberto");
+  setTimeout(() => leadNome && leadNome.focus(), 100);
+}
+
+function fecharModalLead() {
+  if (modalLead) modalLead.classList.remove("aberto");
+}
+
+document.querySelectorAll("[data-lead]").forEach((el) => {
+  el.addEventListener("click", (e) => {
+    e.preventDefault();
+    abrirModalLead(el.getAttribute("data-lead"));
+  });
+});
+
+if (modalFechar) modalFechar.addEventListener("click", fecharModalLead);
+if (modalLead) {
+  modalLead.addEventListener("click", (e) => {
+    if (e.target === modalLead) fecharModalLead();
+  });
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") fecharModalLead();
+});
+
+// Máscara simples de telefone brasileiro
+if (leadWhatsApp) {
+  leadWhatsApp.addEventListener("input", () => {
+    let d = leadWhatsApp.value.replace(/\D/g, "").slice(0, 11);
+    if (d.length > 6) d = `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
+    else if (d.length > 2) d = `(${d.slice(0,2)}) ${d.slice(2)}`;
+    leadWhatsApp.value = d;
+  });
+}
+
+if (formLead) {
+  formLead.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const dados = {
+      nome: leadNome.value.trim(),
+      paroquia: leadParoquia.value.trim(),
+      cidade: leadCidade.value.trim(),
+      whatsapp: leadWhatsApp.value.trim(),
+      interesse: leadInteresse.value,
+      origem: window.location.hostname || "site.netuzi.com.br"
+    };
+
+    btnEnviarLead.disabled = true;
+    btnEnviarLead.textContent = "Registrando contato...";
+
+    if (GOOGLE_SHEETS_WEBHOOK_URL) {
+      try {
+        const body = new URLSearchParams(dados);
+        await fetch(GOOGLE_SHEETS_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body
+        });
+      } catch (_) {}
+    }
+
+    const msg = `Paz e Bem, Renato! Vim pelo site do NetUzi.\n\n*Nome:* ${dados.nome}\n*Paróquia/Diocese:* ${dados.paroquia}\n*Cidade:* ${dados.cidade}\n*WhatsApp:* ${dados.whatsapp}\n*Interesse:* ${dados.interesse}`;
+    const urlWpp = `https://wa.me/5537988577839?text=${encodeURIComponent(msg)}`;
+
+    linkWppFallback.href = urlWpp;
+    modalFormWrap.style.display = "none";
+    modalOk.classList.add("ativo");
+    btnEnviarLead.disabled = false;
+    btnEnviarLead.textContent = "Enviar e abrir WhatsApp";
+    formLead.reset();
+
+    window.open(urlWpp, "_blank", "noopener");
+  });
 }
 
 // Menu mobile
